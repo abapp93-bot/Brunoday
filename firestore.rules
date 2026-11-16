@@ -2,7 +2,7 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
     function signedIn() { return request.auth != null; }
-    function isAdmin() { return signedIn() && request.auth.token.admin == true; }
+    function isAdmin() { return signedIn() && request.auth.token.get("admin", false) == true; }
     function bookingOpen() {
       // Europe/Rome is UTC+1 throughout 15–30 November 2026.
       return request.time >= timestamp.date(2026,11,14) + duration.value(23, 'h')
